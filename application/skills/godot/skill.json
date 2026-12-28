@@ -1,0 +1,16 @@
+{
+  "schema":2,"hostApi":1,"composition":1,"id":"godot","version":"1.0.0",
+  "name":"Godot Studio","description":"Edit GDScript and play local 2D projects with native Godot 4.4.1.",
+  "descriptionZh":"编辑 GDScript，使用原生 Godot 4.4.1 运行本地 2D 工程。",
+  "placement":"applications","scope":"project","runtime":"compiled","nativeEntry":"GodotModule",
+  "icon":"icon.svg",
+  "requires":["storage.private"],"ui":{"home":"overview","pages":["overview","studio"]},
+  "agentGuide":"Read a named project before changing it. Save a complete trusted Godot 4 GDScript extending Node2D. Preview only on request; scripts run with Vivy permissions. A launch receipt does not verify rendering. Use Back to stop and run again to reload.",
+  "actions":["status","read","save","play"],
+  "actionSpecs":{
+    "status":{"description":"List projects and check packaged native engine files.","effect":"read","fields":[],"outputs":{"data":"data"}},
+    "read":{"description":"Read Main.gd by project name.","effect":"read","fields":["name"],"required":["name"],"outputs":{"data":"data"}},
+    "save":{"description":"Create or replace Main.gd after confirmation.","effect":"localWrite","fields":["name","script"],"required":["name","script"],"outputs":{"data":"data"}},
+    "play":{"description":"Request native playback of a trusted project.","effect":"localWrite","fields":["name"],"required":["name"],"outputs":{"data":"data"}}
+  }
+}
