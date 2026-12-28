@@ -1,2 +1,32 @@
-# vivy-godot
-Godot Studio for Vivy · Edit GDScript and preview local 2D projects with native Godot 4.4.1 on ARM64 Android.
+# Godot Studio for Vivy
+
+Edit GDScript and preview local 2D projects on ARM64 Android. Godot Studio is a native [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev) application Skill, not the full Godot editor or a standalone APK exporter.
+
+[Skill source](application/skills/godot/) · [Manifest](application/skills/godot/skill.json) · [Verification](QA.md)
+
+## Install from chat
+
+Use a Vivy build with the Godot 4.4.1 ARM64 compiler adapter, composition 1, SkillUserSpace and SkillPages.launchActivity. Upgrade the host compiler **before** importing this package. An older build cannot resolve the engine. The on-device builder needs access to Maven Central for the first download (about 98 MiB). No engine binaries are stored here.
+
+In a Vivy root project chat, ask:
+
+> Add Godot Studio from https://github.com/a1623040547-source/vivy-godot
+
+Review the pinned commit, source and permissions before rebuilding and installing Vivy. Start a new turn after installation. Open **Applications → Godot Studio → Orbit**, then select Run. Touch the scene to move the center. Return to the editor to change the script and run again.
+
+## Project model
+
+Each named project stores one Main.gd script in private Skill data. A preview generates project.godot and a Node2D scene and runs a snapshot through Godot's native OpenGL compatibility renderer. No asset importer, C# support or APK export is provided. The project store is local, not a Git checkout.
+
+**Only run trusted code.** The private preview process shares Vivy's Android UID and permissions. It is not a security sandbox. Do not commit personal projects, logs, credentials or app data.
+
+| Chat action | Result |
+| --- | --- |
+| `status` | List projects and check native files |
+| `read` | Read the named script |
+| `save` | Confirm creation or replacement of a whole script |
+| `play` | Request a trusted preview; not proof of rendering |
+
+## Attribution
+
+Independent integration, not an official Godot distribution. [Godot Engine](https://godotengine.org/license/) is MIT licensed. Its notice is included in the editor. See [third-party notices](https://github.com/godotengine/godot/blob/4.4.1-stable/COPYRIGHT.txt) for the runtime. No additional license for original Skill code is granted by this notice.
