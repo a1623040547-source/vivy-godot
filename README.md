@@ -4,9 +4,11 @@ Edit GDScript and preview local 2D projects on ARM64 Android. Godot Studio is a 
 
 [Skill source](application/skills/godot/) · [Manifest](application/skills/godot/skill.json) · [Verification](QA.md)
 
+[Vivy Skill contract](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/README.md) · [Version index](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/index.json)
+
 ## Install from chat
 
-Use a Vivy build with the Godot 4.4.1 ARM64 compiler adapter, composition 1, SkillUserSpace and SkillPages.launchActivity. Upgrade the host compiler **before** importing this package. An older build cannot resolve the engine. The on-device builder needs access to Maven Central for the first download (about 98 MiB). No engine binaries are stored here.
+Version 1.0.0 is a compiled Application Skill. It requires an ARM64 host built with the [Godot 4.4.1 compiler adapter](https://github.com/a1623040547-source/Vivy/commit/02e489cafec85c47c07a70522222ec849c0db757). Upgrade the host compiler **before** importing this package. An older build cannot resolve the engine. The on-device builder needs access to Maven Central for the first download (about 98 MiB). No engine binaries are stored here.
 
 In a Vivy root project chat, ask:
 
@@ -29,4 +31,4 @@ Each named project stores one Main.gd script in private Skill data. A preview ge
 
 ## Attribution
 
-Independent integration, not an official Godot distribution. [Godot Engine](https://godotengine.org/license/) is MIT licensed. Its notice is included in the editor. See [third-party notices](https://github.com/godotengine/godot/blob/4.4.1-stable/COPYRIGHT.txt) for the runtime. No additional license for original Skill code is granted by this notice.
+Independent integration, not an official Godot distribution. [Godot Engine](https://godotengine.org/license/) is MIT licensed. Its notice is included in the editor. See [third-party notices](https://github.com/godotengine/godot/blob/4.4.1-stable/COPYRIGHT.txt) for the runtime. The original Skill code is available under [MITNC-1.0 (MIT + No Claude)](LICENSE). This source-available license does not replace third-party terms.
