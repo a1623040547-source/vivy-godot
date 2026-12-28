@@ -6,4 +6,4 @@ Run `app.vivy.android.verifyGamePack` with `tests/GamePackTest.kt` and `applicat
 
 On a test phone, open Orbit, run and check visible motion, touch response, Back and a second launch. Create a separate project, save, reopen and verify its contents. Decline a replacement and check that the original is retained. Never infer game behavior from a launch receipt.
 
-Development evidence: Android 17 ARM64, native packaging, installation, ZIP checks and offscreen overview interactions. Actual game rendering, touch, restart, desktop Gradle and clean-host import are not certified by these checks.
+On an Android 15 ARM64 emulator, a clean Vivy build from 02e489c imported d1e6bfb through Skill Creator and installed the rebuilt host. Orbit rendered at 890 × 400. A tap at (194, 151) moved its centre from (445, 200) to the tap. Changing the viewport divisor from 2 to 2.5, saving and cold-starting the app moved the centre to (356, 160) on the next run. This checks the saved script in a new runtime process. Physical hardware and desktop builds remain unverified.
