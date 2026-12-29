@@ -1,4 +1,4 @@
-package app.vivy.android
+package app.vivy.godot
 
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipInputStream

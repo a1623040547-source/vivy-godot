@@ -1,4 +1,4 @@
-package app.vivy.android
+package app.vivy.godot
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -28,7 +28,7 @@ class StudioActivity: ComponentActivity() {
     override fun onCreate(state:Bundle?) {
         super.onCreate(state)
         val store=GameStore(this)
-        setContent { Studio(store::names,store::read,store::save,store::play,::finish,intent.getStringExtra("project")) }
+        setContent { Studio(store::names,store::read,store::save,store::play,::finish,null) }
     }
 }
 
@@ -83,7 +83,7 @@ internal fun Studio(names:()->List<String>,read:(String)->String?,save:(String,S
             val title=when(dialog) {
                 "new" -> t("New project","新建工程")
                 "discard" -> t("Discard unsaved changes?","放弃未保存的修改？")
-                "play" -> t("Run trusted code with Vivy permissions?","以 Vivy 权限运行可信代码？")
+                "play" -> t("Run trusted code with access to all Studio projects?","运行可信代码？该脚本可以访问本应用的全部工程。")
                 "conflict" -> t("Project changed. Overwrite?","工程已变更，确认覆盖？")
                 else -> "Godot Engine · MIT"
             }

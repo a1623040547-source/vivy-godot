@@ -1,4 +1,4 @@
-package app.vivy.android
+package app.vivy.godot
 
 import android.app.Activity
 import android.app.AlertDialog

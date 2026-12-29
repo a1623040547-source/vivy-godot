@@ -1,34 +1,29 @@
-# Godot Studio for Vivy
+# Godot Studio · Android device candidate
 
-Edit GDScript and preview local 2D projects on ARM64 Android. Godot Studio is a native [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev) application Skill, not the full Godot editor or a standalone APK exporter.
+Create and edit a single Main.gd per project, preview it in Godot 4.4.1 and save locally on ARM64 Android 9+. Open **Applications → Godot Studio** in Vivy or launch Godot Studio from Android. Use **+** for a copy of the Orbit example. Run previews the current editor snapshot. Save writes the project. Back stops a preview.
 
-[Skill source](application/skills/godot/) · [Manifest](application/skills/godot/skill.json) · [Verification](QA.md)
+**Internal review only.** The source branch deliberately omits the generated device manifest until a production signer is approved. No download is live.
 
-[Vivy Skill contract](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/README.md) · [Version index](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/index.json)
+## Build and index
 
-## Install from chat
+Use JDK 17+, Gradle 8.13, Android SDK 36 and build-tools 36.0.0. Supply the unmodified Maven Central AAR org.godotengine:godot:4.4.1.stable. The build checks the same SHA-256 as the original Vivy compiler. Set ANDROID_HOME, GODOT_AAR (absolute path), REVISION (positive and increasing), SIGNING_STORE, SIGNING_ALIAS and EXPECTED_SIGNER (independently approved lowercase certificate SHA-256). Run in the source root. Signing prompts locally.
 
-Version 1.0.0 is a compiled Application Skill. It requires an ARM64 host built with the [Godot 4.4.1 compiler adapter](https://github.com/a1623040547-source/Vivy/commit/02e489cafec85c47c07a70522222ec849c0db757). Upgrade the host compiler **before** importing this package. An older build cannot resolve the engine. The on-device builder needs access to Maven Central for the first download (about 98 MiB). No engine binaries are stored here.
+```sh
+set -eu
+gradle -PgodotAar="$GODOT_AAR" -Prevision="$REVISION" assembleRelease
+APK="build/GodotStudio-1.0.0-$REVISION.apk"
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$SIGNING_STORE" --ks-key-alias "$SIGNING_ALIAS" --out "$APK" build/outputs/apk/release/GodotStudio-release-unsigned.apk
+python3 index.py "$APK"
+```
 
-In a Vivy root project chat, ask:
+The generated device manifest at `application/skills/godot/skill.json` must describe the exact signed APK. Before publishing separately, review the pin, SHA-256, size, tag and asset, explicitly stage only the verified production index with `git add -f application/skills/godot/skill.json`, freeze the source commit and independently test that exact package. The release asset belongs under the same GitHub repository and tag as the index specifies. Keep keys, APKs and private data out of Git. Never replace a tag in place.
 
-> Add Godot Studio from https://github.com/a1623040547-source/vivy-godot
+## Compatibility
 
-Review the pinned commit, source and permissions before rebuilding and installing Vivy. Start a new turn after installation. Open **Applications → Godot Studio → Orbit**, then select Run. Touch the scene to move the center. Return to the editor to change the script and run again.
+The logical ID remains godot. OPEN_V1 opens the editor without interpreting external project or script parameters. Only the editor is an exported app entry. The preview process shares this app’s UID. Run trusted code only. It can access all Studio projects. No network or shared storage permission is requested.
 
-## Project model
+The former compiled implementation (091ed94) keeps its files under Vivy's SkillUserSpace. The new app uses Android-private preferences in app.vivy.godot. These stores do not automatically transfer. Preserve scripts before retiring the original. For a manual copy use a new project and paste the full trusted Main.gd, save, reopen and verify it before changing the original. The Android app can coexist with the compiled implementation, but Vivy hides duplicate device IDs. Vivy checks the same repository, clean inverse, pins and dependencies before retiring an eligible compiled entry. A local patch without repository provenance cannot be assumed eligible. Retirement alone does not migrate data. Do not uninstall to solve an identity conflict.
 
-Each named project stores one Main.gd script in private Skill data. A preview generates project.godot and a Node2D scene and runs a snapshot through Godot's native OpenGL compatibility renderer. No asset importer, C# support or APK export is provided. The project store is local, not a Git checkout.
+The old in-host status/read/save/play chat actions are not implemented by this device entry. There is no APK exporter, project importer or full Godot editor. Do not promote this build as a feature-equivalent upgrade. For an app rollback rebuild known good behavior with a higher revision, the original signer and compatible project storage.
 
-**Only run trusted code.** The private preview process shares Vivy's Android UID and permissions. It is not a security sandbox. Do not commit personal projects, logs, credentials or app data.
-
-| Chat action | Result |
-| --- | --- |
-| `status` | List projects and check native files |
-| `read` | Read the named script |
-| `save` | Confirm creation or replacement of a whole script |
-| `play` | Request a trusted preview; not proof of rendering |
-
-## Attribution
-
-Independent integration, not an official Godot distribution. [Godot Engine](https://godotengine.org/license/) is MIT licensed. Its notice is included in the editor. See [third-party notices](https://github.com/godotengine/godot/blob/4.4.1-stable/COPYRIGHT.txt) for the runtime. The original Skill code is available under [MITNC-1.0 (MIT + No Claude)](LICENSE). This source-available license does not replace third-party terms.
+Original integration [MITNC-1.0](LICENSE). Independent of the Godot project. [Godot Engine](https://godotengine.org/license/) MIT notice in editor. Review [third-party notices](https://github.com/godotengine/godot/blob/4.4.1-stable/COPYRIGHT.txt) before distribution.
