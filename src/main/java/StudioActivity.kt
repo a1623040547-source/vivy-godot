@@ -1,6 +1,9 @@
 package app.vivy.godot
 
 import android.os.Bundle
+import android.content.ClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import java.security.MessageDigest
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -28,13 +31,13 @@ class StudioActivity: ComponentActivity() {
     override fun onCreate(state:Bundle?) {
         super.onCreate(state)
         val store=GameStore(this)
-        setContent { Studio(store::names,store::read,store::save,store::play,::finish,null) }
+        setContent { Studio(store::names,store::read,store::save,store::play,::finish,null,store::importCopy) }
     }
 }
 
 @Composable
 internal fun Studio(names:()->List<String>,read:(String)->String?,save:(String,String)->Unit,
-                    play:(String,String)->Unit,exit:()->Unit,initial:String?) {
+                    play:(String,String)->Unit,exit:()->Unit,initial:String?,importCopy:(String,String)->Boolean) {
     fun t(en:String,zh:String)=if(Locale.getDefault().language=="zh") zh else en
     var name by rememberSaveable { mutableStateOf(initial?.takeIf { it in names() } ?: demoName) }
     var saved by rememberSaveable { mutableStateOf(read(name).orEmpty()) }
@@ -42,7 +45,22 @@ internal fun Studio(names:()->List<String>,read:(String)->String?,save:(String,S
     var menu by remember { mutableStateOf(false) }
     var dialog by rememberSaveable { mutableStateOf(if(initial=="") "new" else "") }
     var next by rememberSaveable { mutableStateOf("") }
+    val context=LocalContext.current
+    var incoming by remember { mutableStateOf<String?>(null) }
     val dirty=text!=saved
+    fun readCopy() {
+        // Only on this explicit click. Never resolve a URI or execute received code.
+        val script = runCatching {
+            val data = context.getSystemService(ClipboardManager::class.java).primaryClip
+            val item = data?.takeIf { it.itemCount==1 }?.getItemAt(0)
+            item?.takeIf { it.uri==null && it.intent==null }?.text?.toString()?.takeIf {
+                validGame("copy",it) && it.encodeToByteArray(throwOnInvalidSequence=true).isNotEmpty()
+            }
+        }.getOrNull()
+        incoming=script
+        next=""
+        dialog=if(script==null) "invalid" else "import"
+    }
     fun open(target:String) {
         if(target.isEmpty()) { exit(); return }
         name=target; saved=read(name).orEmpty(); text=saved
@@ -62,6 +80,10 @@ internal fun Studio(names:()->List<String>,read:(String)->String?,save:(String,S
                     }
                     DropdownMenu(menu,{menu=false}) {
                         names().forEach { item -> DropdownMenuItem({Text(item)}, {menu=false; switch(item)}) }
+                        DropdownMenuItem({Text(t("Import copied script","导入已复制的脚本"))}, {
+                            menu=false
+                            dialog=if(dirty) "saveFirst" else "copy"
+                        })
                         DropdownMenuItem({Text(t("Engine license","引擎许可"))},{menu=false;dialog="license"})
                     }
                 }
@@ -78,7 +100,48 @@ internal fun Studio(names:()->List<String>,read:(String)->String?,save:(String,S
                 textStyle=TextStyle(color=Color(0xffdeebf6),fontFamily=FontFamily.Monospace,fontSize=14.sp,lineHeight=21.sp),
                 cursorBrush=SolidColor(accent))
         }
-        if(dialog!="") {
+        if(dialog=="copy" || dialog=="invalid" || dialog=="saveFirst") {
+            val copy=dialog=="copy"
+            AlertDialog(onDismissRequest={dialog=""},title={Text(t("Copy from Vivy","从 Vivy 迁移"))},
+                text={Text(when(dialog) {
+                    "saveFirst" -> t("Save your edits before importing a project.","请先保存当前工程的修改。")
+                    "invalid" -> t("Copy one nonempty plain text script of up to 32,000 characters.",
+                        "请复制一个非空纯文本脚本，最多 32,000 个字符。")
+                    else -> t("In the old editor, select all of Main.gd and copy it. Only copy code you trust on a private device. Review the clipboard text before saving a new project.",
+                        "在旧编辑器全选并复制 Main.gd。请仅在个人设备上复制可信脚本。读取剪贴板后可核对内容，再另存为新工程。")
+                })},
+                confirmButton={ TextButton({ if(copy) readCopy() else dialog="" }) {
+                    Text(if(copy) t("Read clipboard","读取剪贴板") else t("OK","确定"))
+                }},
+                dismissButton={ if(copy) TextButton({dialog=""}) {Text(t("Cancel","取消"))} })
+        } else if(dialog=="import") {
+            val script=incoming
+            if(script==null) {
+                LaunchedEffect(Unit) {dialog="copy"}
+            } else {
+                val summary=remember(script) {
+                    val bytes=script.encodeToByteArray()
+                    val sha=MessageDigest.getInstance("SHA-256").digest(bytes).take(8).joinToString("") { "%02x".format(it) }
+                    "${bytes.size} B · SHA-256 $sha…"
+                }
+                val duplicate=next.isNotEmpty() && read(next)!=null
+                val allowed=validGame(next,script) && !duplicate
+                fun close() {dialog="";incoming=null}
+                AlertDialog(onDismissRequest={close()},
+                    title={Text(t("Save a new copy","另存为新工程"))},text={
+                        Column(Modifier.verticalScroll(rememberScrollState())) {
+                            OutlinedTextField(next,{if(it.length<=40) next=it},singleLine=true,
+                                label={Text(t("Project name","工程名称"))},isError=duplicate,
+                                supportingText={Text(if(duplicate) t("Name already in use","名称已存在") else summary)})
+                            Text(script.take(260),maxLines=6,fontFamily=FontFamily.Monospace,fontSize=12.sp)
+                        }
+                    },confirmButton={ TextButton({
+                        if(importCopy(next,script)) {close();open(next)}
+                        else {close();dialog="invalid"}
+                    },enabled=allowed) {Text(t("Save copy","保存副本"))} },
+                    dismissButton={ TextButton({close()}) {Text(t("Cancel","取消"))} })
+            }
+        } else if(dialog!="") {
             val create=dialog=="new"
             val title=when(dialog) {
                 "new" -> t("New project","新建工程")
