@@ -2,9 +2,11 @@
 
 Edit GDScript and preview local 2D projects on ARM64 Android.
 
-**Standalone editor** · [Download the signed preview](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-2) or specify `godot-1.0.0-2` when importing this repository in Vivy. Studio updates independently. [Copy and verify existing projects](https://github.com/a1623040547-source/vivy-godot/blob/godot-1.0.0-2/README.md#compatibility) before retiring the compiled Skill. The editor opens Orbit by default. Select your work from Projects.
+**Standalone editor** · [Download signed preview 3](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-3). For a fresh installation, specify the tag `godot-1.0.0-3` in Vivy. Studio updates independently. With Vivy 1005 or later, bind Studio in Applications to list, read, save or run projects from chat. Studio asks you to review each request. The compiled edition’s commands stay with that edition.
 
-**Compiled Skill** · The default branch retains the original in-chat project commands. This version builds into [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev). It keeps its own project data. Neither edition exports APKs.
+**Existing projects** · Download the standalone APK directly and launch Studio from Android. [Copy and verify your projects](https://github.com/a1623040547-source/vivy-godot/blob/godot-1.0.0-3/README.md#compatibility) before importing the standalone edition in Vivy. Import can hide the old editor. Keep both installations until you have verified every copy. Studio opens Orbit by default. Choose a saved project from Projects.
+
+**Compiled Skill** · The default branch retains the original editor for existing installations. It builds into [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev) and stores its projects separately. Neither edition exports APKs.
 
 [Skill source](application/skills/godot/) · [Manifest](application/skills/godot/skill.json) · [Verification](QA.md)
 
