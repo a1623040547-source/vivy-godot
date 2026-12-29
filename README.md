@@ -2,9 +2,9 @@
 
 Create and edit a single Main.gd per project, preview it in Godot 4.4.1 and save locally on ARM64 Android 9+. Open **Applications → Godot Studio** in Vivy or launch Godot Studio from Android. Use **+** for a copy of the Orbit example. Run previews the current editor snapshot. Save writes the project. Back stops a preview.
 
-[Download the signed ARM64 preview](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-2). In Vivy, import this repository at `godot-1.0.0-2` to use the independent Android package. Android handles installation. Studio updates leave Vivy's APK alone.
+[Download the signed ARM64 preview](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-3). In Vivy, import this repository at `godot-1.0.0-3` to use the independent Android package. Android handles installation. Studio updates leave Vivy's APK alone.
 
-**Already using the compiled Skill?** Keep the original installed. Before migrating, copy and verify each project as described below. Revision 2 supports local editing. The project bridge requires revision 3 or later and a compatible host.
+**Already using the compiled Skill?** Keep the original installed. Install the standalone APK from the download link first. Use the Android launcher to copy and verify each project as described below **before** importing the device edition into Vivy. Importing through Vivy can hide the compiled editor. Your old projects stay in the original app.
 
 ## Build and index
 
@@ -32,7 +32,7 @@ The Android app can coexist with the compiled implementation, but Vivy hides dup
 
 ## Chat access from revision 3
 
-Bind Godot Studio in Vivy’s Applications list. A compatible host lists the app with `projects=true`. The `device.project` tool takes `id=godot` and a single operation. Review **each** request in Studio. Cancel to return without performing it. Only share projects and scripts you trust your configured model to receive.
+Bind Godot Studio in Vivy’s Applications list. Vivy build 1005 or later lists the app with `projects=true`. The `device.project` tool takes `id=godot` and a single operation. Review **each** request in Studio. Cancel to return without performing it. Only share projects and scripts you trust your configured model to receive.
 
 - `status` shares up to 256 names.
 - `read` shares the exact Main.gd for one named project. Vivy calculates its UTF-8 SHA-256.
