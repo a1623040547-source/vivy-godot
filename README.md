@@ -1,12 +1,16 @@
 # Godot Studio for Vivy
 
-Edit GDScript and preview local 2D projects on ARM64 Android. Godot Studio is a native [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev) application Skill, not the full Godot editor or a standalone APK exporter.
+Edit GDScript and preview local 2D projects on ARM64 Android.
+
+**Standalone editor** · [Download the signed preview](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-2) or specify `godot-1.0.0-2` when importing this repository in Vivy. Studio updates independently. [Copy and verify existing projects](https://github.com/a1623040547-source/vivy-godot/blob/godot-1.0.0-2/README.md#compatibility) before retiring the compiled Skill. The editor opens Orbit by default. Select your work from Projects.
+
+**Compiled Skill** · The default branch retains the original in-chat project commands. This version builds into [Vivy](https://github.com/a1623040547-source/Vivy/tree/dev). It keeps its own project data. Neither edition exports APKs.
 
 [Skill source](application/skills/godot/) · [Manifest](application/skills/godot/skill.json) · [Verification](QA.md)
 
 [Vivy Skill contract](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/README.md) · [Version index](https://github.com/a1623040547-source/Vivy/blob/dev/skill-spec/index.json)
 
-## Install from chat
+## Install the compiled Skill from chat
 
 Version 1.0.0 is a compiled Application Skill. It requires an ARM64 host built with the [Godot 4.4.1 compiler adapter](https://github.com/a1623040547-source/Vivy/commit/02e489cafec85c47c07a70522222ec849c0db757). Upgrade the host compiler **before** importing this package. An older build cannot resolve the engine. The on-device builder needs access to Maven Central for the first download (about 98 MiB). No engine binaries are stored here.
 
