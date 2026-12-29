@@ -1,8 +1,10 @@
-# Godot Studio · Android device candidate
+# Godot Studio for Android
 
 Create and edit a single Main.gd per project, preview it in Godot 4.4.1 and save locally on ARM64 Android 9+. Open **Applications → Godot Studio** in Vivy or launch Godot Studio from Android. Use **+** for a copy of the Orbit example. Run previews the current editor snapshot. Save writes the project. Back stops a preview.
 
-**Internal review only.** The source branch deliberately omits the generated device manifest until a production signer is approved. No download is live.
+[Download the signed ARM64 preview](https://github.com/a1623040547-source/vivy-godot/releases/tag/godot-1.0.0-2). In Vivy, import this repository at `godot-1.0.0-2` to use the independent Android package. Android handles installation. Studio updates leave Vivy's APK alone.
+
+**Already using the compiled Skill?** Keep the original installed. Before migrating, copy and verify each project as described below. The standalone editor does not provide the old in-chat project commands.
 
 ## Build and index
 

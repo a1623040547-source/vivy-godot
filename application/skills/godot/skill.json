@@ -1,0 +1,12 @@
+{
+  "id": "godot",
+  "hostApi": 1,
+  "runtime": "device",
+  "package": "app.vivy.godot",
+  "versionCode": 2,
+  "signerSha256": "d55f8fd084a6b6161e37c9e6d1d0f43833c16553962806e399781ff2160b443f",
+  "sha256": "403e01dc665c56d210a5e24e1435508976e8e7a72adcec4ab4eecb9c58d9a597",
+  "bytes": 43043217,
+  "tag": "godot-1.0.0-2",
+  "asset": "GodotStudio-1.0.0-2.apk"
+}
