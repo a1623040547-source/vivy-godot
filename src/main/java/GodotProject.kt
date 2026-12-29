@@ -36,9 +36,11 @@ func _draw():
         draw_circle(point, radius * 0.15, Color("62e4cb"))
 """
 
+internal fun validName(name:String) =
+    name.matches(Regex("[\\p{L}\\p{N}_-][\\p{L}\\p{N}_ -]{0,39}")) && name == name.trim()
+
 internal fun validGame(name:String, script:String) =
-    name.matches(Regex("[\\p{L}\\p{N}_-][\\p{L}\\p{N}_ -]{0,39}")) && name == name.trim() &&
-        script.isNotBlank() && script.length <= 32000 && '\u0000' !in script
+    validName(name) && script.isNotBlank() && script.length <= 32000 && '\u0000' !in script
 
 internal fun packGame(out: OutputStream, name:String, script:String) {
     require(validGame(name,script))
